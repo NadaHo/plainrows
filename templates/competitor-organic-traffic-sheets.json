@@ -139,7 +139,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// One row per domain; the top keywords become a readable text cell.\nreturn $input.all().map(({ json: d }) => ({\n  json: {\n    date: new Date().toISOString().slice(0, 10),\n    domain: d.domain,\n    dataFound: d.found,\n    organicTraffic: d.organicTraffic ?? null,\n    organicKeywords: d.organicKeywords ?? null,\n    organicTrafficValueUsd: d.organicTrafficValueUsd ?? null,\n    paidTraffic: d.paidTraffic ?? null,\n    top3Positions: d.organicPositions ? (d.organicPositions.pos1 ?? 0) + (d.organicPositions.pos2to3 ?? 0) : null,\n    topKeywords: (d.topKeywords || [])\n      .map((k) => `${k.keyword} (#${k.position}, ${Math.round(k.estimatedTraffic)} visits)`)\n      .join(' | '),\n    country: d.country,\n  },\n}));"
+        "jsCode": "// One row per domain; the top keywords become a readable text cell.\nreturn $input.all().map(({ json: d }) => ({\n  json: {\n    date: new Date().toISOString().slice(0, 10),\n    domain: d.domain,\n    dataFound: d.found,\n    organicTraffic: d.organicTraffic ?? null,\n    organicKeywords: d.organicKeywords ?? null,\n    organicTrafficValueUsd: d.organicTrafficValueUsd ?? null,\n    paidTraffic: d.paidTraffic ?? null,\n    top3Positions: d.organicPositions ? (d.organicPositions.pos1 ?? 0) + (d.organicPositions.pos2to3 ?? 0) : null,\n    topKeywords: (d.topKeywords || [])\n      .map((k) => `${k.keyword} (#${k.position}, ${Math.round(k.estimatedTraffic)} est. clicks)`)\n      .join(' | '),\n    country: d.country,\n  },\n}));"
       },
       "id": "8082e086-4133-529e-83e7-0e3963e8eff6",
       "name": "Format rows",

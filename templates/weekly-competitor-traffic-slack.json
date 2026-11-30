@@ -109,7 +109,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Build one Slack message: traffic per competitor, highest first.\nconst rows = $input.all().map((i) => i.json).filter((d) => d.found !== false);\nrows.sort((a, b) => (b.organicTraffic ?? 0) - (a.organicTraffic ?? 0));\nconst fmt = (n) => (n == null ? 'n/a' : Math.round(n).toLocaleString('en-US'));\nconst lines = rows.map((d, i) => `${i + 1}. *${d.domain}*: ${fmt(d.organicTraffic)} organic visits/month, ${fmt(d.organicKeywords)} keywords`);\nconst missing = $input.all().map((i) => i.json).filter((d) => d.found === false).map((d) => d.domain);\nlet text = `:bar_chart: *Weekly competitor organic traffic* (${rows[0]?.country ?? ''})\\n` + lines.join('\\n');\nif (missing.length) text += `\\n_No data: ${missing.join(', ')}_`;\nreturn [{ json: { text } }];"
+        "jsCode": "// Build one Slack message: traffic per competitor, highest first.\nconst rows = $input.all().map((i) => i.json).filter((d) => d.found !== false);\nrows.sort((a, b) => (b.organicTraffic ?? 0) - (a.organicTraffic ?? 0));\nconst fmt = (n) => (n == null ? 'n/a' : Math.round(n).toLocaleString('en-US'));\nconst lines = rows.map((d, i) => `${i + 1}. *${d.domain}*: ${fmt(d.organicTraffic)} est. organic clicks/month, ${fmt(d.organicKeywords)} keywords`);\nconst missing = $input.all().map((i) => i.json).filter((d) => d.found === false).map((d) => d.domain);\nlet text = `:bar_chart: *Weekly competitor organic traffic* (${rows[0]?.country ?? ''})\\n` + lines.join('\\n');\nif (missing.length) text += `\\n_No data: ${missing.join(', ')}_`;\nreturn [{ json: { text } }];"
       },
       "id": "4035c944-3401-5f07-80ac-dae666989293",
       "name": "Build report",
